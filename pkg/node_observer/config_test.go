@@ -268,9 +268,8 @@ generateTopologyUrl: "http://topograph.default.svc.cluster.local:49021/v1/genera
 trigger:
   nodeSelector:
     node-role: worker
-nodeMetadata:
-  plugins:
-    gpuNicMapping:
+addons:
+  gpuNicMapping:
 `
 	write := func(t *testing.T, plugin string) string {
 		path := filepath.Join(t.TempDir(), "config.yaml")
@@ -279,12 +278,12 @@ nodeMetadata:
 	}
 
 	t.Run("enabled with identity only", func(t *testing.T) {
-		cfg, err := NewConfigFromFile(write(t, "      enabled: true\n      releaseName: topograph\n      namespace: topograph\n"))
+		cfg, err := NewConfigFromFile(write(t, "    enabled: true\n    releaseName: topograph\n    namespace: topograph\n"))
 		require.NoError(t, err)
-		require.True(t, cfg.NodeMetadata.Enabled())
+		require.True(t, cfg.Addons.Enabled())
 	})
 	t.Run("missing identity", func(t *testing.T) {
-		_, err := NewConfigFromFile(write(t, "      enabled: true\n"))
+		_, err := NewConfigFromFile(write(t, "    enabled: true\n"))
 		require.ErrorContains(t, err, "releaseName and namespace are required")
 	})
 }

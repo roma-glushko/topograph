@@ -46,9 +46,9 @@ type Config struct {
 	Provider    topology.Provider `yaml:"provider"`
 	Engine      topology.Engine   `yaml:"engine"`
 	RetryDelay  metav1.Duration   `yaml:"retryDelay"`
-	// NodeMetadata carries the enabled state and release identity of the
-	// node-metadata plugins so the observer can clean up after them.
-	NodeMetadata gpunic.NodeMetadataConfig `yaml:"nodeMetadata"`
+	// Addons carries the enabled state and release identity of the
+	// addons so the observer can clean up after them.
+	Addons gpunic.AddonsConfig `yaml:"addons"`
 }
 
 type Trigger struct {
@@ -96,7 +96,7 @@ func NewConfigFromFile(fname string) (*Config, error) {
 		return nil, fmt.Errorf("must specify nodeSelector, nodeLabels, nodeReadiness and/or podSelector in trigger, or apiServer.podSelector")
 	}
 
-	if plugin := cfg.NodeMetadata.Plugins.GPUNICMapping; plugin != nil {
+	if plugin := cfg.Addons.GPUNICMapping; plugin != nil {
 		// The observer only cleans up; discovery settings belong to the broker.
 		if err := plugin.ValidateIdentity(); err != nil {
 			return nil, err

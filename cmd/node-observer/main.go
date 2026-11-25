@@ -88,7 +88,7 @@ func mainInternal(c string) error {
 	g.Add(controller.Start, controller.Stop)
 
 	// Cleanup of gpu-nic-mapping resources
-	if plugin := cfg.NodeMetadata.Plugins.GPUNICMapping; plugin != nil {
+	if plugin := cfg.Addons.GPUNICMapping; plugin != nil {
 		dyn, err := dynamic.NewForConfig(konfig)
 		if err != nil {
 			return err

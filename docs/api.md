@@ -97,14 +97,14 @@ changing its configuration.
 
 ### Node Data Broker GPU/NIC discovery
 
-The broker's optional `nodeMetadata.plugins.gpuNicMapping` section publishes
+The broker's optional `addons.gpuNicMapping` section publishes
 GPU/NIC locality and optional LLDP switch names. In Helm, configure the top-level
-`nodeMetadata.plugins` values, separately from API node identity settings under
+`addons` values, separately from API node identity settings under
 `config.nodeMetadata`. Set `switchSource.name: host-lldp`; the optional
 `switchSource.hostLLDP.socket` defaults to `/var/run/lldpd.socket`. No interface
 regex or rail-ID template is required. The broker publishes PCI-backed NICs with LLDP neighbors, retaining their GPU
 mappings when a neighbor supplies no switch name. See the [plugin configuration and mapping
-contract](reference/gpu-nic-mapping.md#configuration) for GPU source settings,
+contract](reference/gpu-nic-mapping.md#configuration) for GPU discovery requirements,
 refresh behavior, validation, and development migration instructions.
 
 ## API

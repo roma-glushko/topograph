@@ -266,12 +266,11 @@ renders default values.yaml:
       node-observer-config.yaml: |-
         generateTopologyUrl: "http://chart-ci-topograph.topograph.svc.cluster.local:49021/v1/generate"
         healthzPort: 8080
-        nodeMetadata:
-          plugins:
-            gpuNicMapping:
-              enabled: false
-              namespace: topograph
-              releaseName: chart-ci
+        addons:
+          gpuNicMapping:
+            enabled: false
+            namespace: topograph
+            releaseName: chart-ci
         provider:
           name: test
         engine:
@@ -316,7 +315,7 @@ renders default values.yaml:
       template:
         metadata:
           annotations:
-            checksum/config: 1ff5825c49ba09b30522dbc9565de1742bf732575a08335286e2b0222dd7db80
+            checksum/config: 99589d949253ba46c6246ade3b76ceec46971e8bfdbcaad63728e27ab4043e00
           labels:
             app.kubernetes.io/instance: chart-ci
             app.kubernetes.io/managed-by: Helm
@@ -924,12 +923,11 @@ renders values.k8s.gateway-api-example.yaml:
       node-observer-config.yaml: |-
         generateTopologyUrl: "http://chart-ci-topograph.topograph.svc.cluster.local:49021/v1/generate"
         healthzPort: 8080
-        nodeMetadata:
-          plugins:
-            gpuNicMapping:
-              enabled: false
-              namespace: topograph
-              releaseName: chart-ci
+        addons:
+          gpuNicMapping:
+            enabled: false
+            namespace: topograph
+            releaseName: chart-ci
         provider:
           name: test
         engine:
@@ -974,7 +972,7 @@ renders values.k8s.gateway-api-example.yaml:
       template:
         metadata:
           annotations:
-            checksum/config: 1ff5825c49ba09b30522dbc9565de1742bf732575a08335286e2b0222dd7db80
+            checksum/config: 99589d949253ba46c6246ade3b76ceec46971e8bfdbcaad63728e27ab4043e00
           labels:
             app.kubernetes.io/instance: chart-ci
             app.kubernetes.io/managed-by: Helm
@@ -1584,12 +1582,11 @@ renders values.k8s.gcp-federated-workload-identity-example.yaml:
       node-observer-config.yaml: |-
         generateTopologyUrl: "http://chart-ci-topograph.topograph.svc.cluster.local:49021/v1/generate"
         healthzPort: 8080
-        nodeMetadata:
-          plugins:
-            gpuNicMapping:
-              enabled: false
-              namespace: topograph
-              releaseName: chart-ci
+        addons:
+          gpuNicMapping:
+            enabled: false
+            namespace: topograph
+            releaseName: chart-ci
         provider:
           name: gcp
           params:
@@ -1639,7 +1636,7 @@ renders values.k8s.gcp-federated-workload-identity-example.yaml:
       template:
         metadata:
           annotations:
-            checksum/config: 5b1cfa77c1305dba35186f3a4e144216853b701833c7c741ddc724e93d7f01cc
+            checksum/config: 6d25e4b2490dca3f6dff743d222015d67a9d0be900c0310b489556a46bd060a7
           labels:
             app.kubernetes.io/instance: chart-ci
             app.kubernetes.io/managed-by: Helm
@@ -2244,12 +2241,11 @@ renders values.k8s.gcp-service-account-example.yaml:
       node-observer-config.yaml: |-
         generateTopologyUrl: "http://chart-ci-topograph.topograph.svc.cluster.local:49021/v1/generate"
         healthzPort: 8080
-        nodeMetadata:
-          plugins:
-            gpuNicMapping:
-              enabled: false
-              namespace: topograph
-              releaseName: chart-ci
+        addons:
+          gpuNicMapping:
+            enabled: false
+            namespace: topograph
+            releaseName: chart-ci
         provider:
           name: gcp
           params:
@@ -2297,7 +2293,7 @@ renders values.k8s.gcp-service-account-example.yaml:
       template:
         metadata:
           annotations:
-            checksum/config: 6a3421e5c7d2649b714dfb97ecc794bb74961c46b5e15e287a5559bd9ccd174e
+            checksum/config: f1870c344285d35cae2da031b2774c24e9c6fb80a3879d3b636b9ca66b786e22
           labels:
             app.kubernetes.io/instance: chart-ci
             app.kubernetes.io/managed-by: Helm
@@ -2907,12 +2903,11 @@ renders values.k8s.ib-example.yaml:
       node-observer-config.yaml: |-
         generateTopologyUrl: "http://chart-ci-topograph.topograph.svc.cluster.local:49021/v1/generate"
         healthzPort: 8080
-        nodeMetadata:
-          plugins:
-            gpuNicMapping:
-              enabled: false
-              namespace: topograph
-              releaseName: chart-ci
+        addons:
+          gpuNicMapping:
+            enabled: false
+            namespace: topograph
+            releaseName: chart-ci
         provider:
           name: infiniband-k8s
           params:
@@ -2963,7 +2958,7 @@ renders values.k8s.ib-example.yaml:
       template:
         metadata:
           annotations:
-            checksum/config: 220afac063f7d2754e437b7adc696d9becb17afd28693b50856cfe8105808226
+            checksum/config: b3781b690523ee065b165b52f0f22aaa2748731081c9d37c55a1d14a5009db5f
           labels:
             app.kubernetes.io/instance: chart-ci
             app.kubernetes.io/managed-by: Helm
@@ -3581,12 +3576,11 @@ renders values.slinky.block-example.yaml:
       node-observer-config.yaml: |-
         generateTopologyUrl: "http://chart-ci-topograph.topograph.svc.cluster.local:49021/v1/generate"
         healthzPort: 8080
-        nodeMetadata:
-          plugins:
-            gpuNicMapping:
-              enabled: false
-              namespace: topograph
-              releaseName: chart-ci
+        addons:
+          gpuNicMapping:
+            enabled: false
+            namespace: topograph
+            releaseName: chart-ci
         provider:
           name: aws
           params:
@@ -3649,7 +3643,7 @@ renders values.slinky.block-example.yaml:
       template:
         metadata:
           annotations:
-            checksum/config: 4cdc0cdb92eccc120109552d48721ed1981e900e66581c5d5554c9d6e0d3557f
+            checksum/config: 6bcdb31e02a7ea00ea7f8bb48928568f1060c79ec8e8fc77790726ffd9edd1d2
           labels:
             app.kubernetes.io/instance: chart-ci
             app.kubernetes.io/managed-by: Helm
@@ -4253,12 +4247,11 @@ renders values.slinky.partition-example.yaml:
       node-observer-config.yaml: |-
         generateTopologyUrl: "http://chart-ci-topograph.topograph.svc.cluster.local:49021/v1/generate"
         healthzPort: 8080
-        nodeMetadata:
-          plugins:
-            gpuNicMapping:
-              enabled: false
-              namespace: topograph
-              releaseName: chart-ci
+        addons:
+          gpuNicMapping:
+            enabled: false
+            namespace: topograph
+            releaseName: chart-ci
         provider:
           name: aws
         engine:
@@ -4338,7 +4331,7 @@ renders values.slinky.partition-example.yaml:
       template:
         metadata:
           annotations:
-            checksum/config: e2d200d5884f7af247ef0749bc00b18acf92238cec1375f7a89c8f0cb6c6e86c
+            checksum/config: 592e850e2162b294561670c67032ffbea970a53643009b926806fc8c42365d54
           labels:
             app.kubernetes.io/instance: chart-ci
             app.kubernetes.io/managed-by: Helm
@@ -4943,12 +4936,11 @@ renders values.slinky.tree-example.yaml:
       node-observer-config.yaml: |-
         generateTopologyUrl: "http://chart-ci-topograph.topograph.svc.cluster.local:49021/v1/generate"
         healthzPort: 8080
-        nodeMetadata:
-          plugins:
-            gpuNicMapping:
-              enabled: false
-              namespace: topograph
-              releaseName: chart-ci
+        addons:
+          gpuNicMapping:
+            enabled: false
+            namespace: topograph
+            releaseName: chart-ci
         provider:
           name: aws
         engine:
@@ -5003,7 +4995,7 @@ renders values.slinky.tree-example.yaml:
       template:
         metadata:
           annotations:
-            checksum/config: 28c1b882b984a8399c5a033a74c398a56017d7d2ea06a2aaca12ab688143a6b1
+            checksum/config: 13e643676f1c319dd6f1b5a434f2b9ae0129752c9fb335e9b2f1085b290d0e80
           labels:
             app.kubernetes.io/instance: chart-ci
             app.kubernetes.io/managed-by: Helm

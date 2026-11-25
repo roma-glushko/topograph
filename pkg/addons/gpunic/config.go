@@ -29,14 +29,9 @@ const (
 	SwitchSourceHostLLDP   = "host-lldp"
 )
 
-// NodeMetadataConfig is the `nodeMetadata` section of the broker and observer
+// AddonsConfig is the `addons` section of the broker and observer
 // configuration files.
-type NodeMetadataConfig struct {
-	Plugins PluginsConfig `json:"plugins"`
-}
-
-// PluginsConfig lists the node-metadata plugins.
-type PluginsConfig struct {
+type AddonsConfig struct {
 	GPUNICMapping *PluginConfig `json:"gpuNicMapping,omitempty"`
 }
 
@@ -49,7 +44,6 @@ type PluginConfig struct {
 	Namespace       string          `json:"namespace,omitempty"`
 	RefreshInterval metav1.Duration `json:"refreshInterval,omitempty"`
 	SwitchSource    SwitchSource    `json:"switchSource,omitempty"`
-	GPUSource       GPUSource       `json:"gpuSource,omitempty"`
 }
 
 // SwitchSource selects how NIC switch names are discovered.
@@ -65,8 +59,8 @@ type HostLLDPSource struct {
 }
 
 // Enabled reports whether c is present and enabled.
-func (c *NodeMetadataConfig) Enabled() bool {
-	p := c.Plugins.GPUNICMapping
+func (c *AddonsConfig) Enabled() bool {
+	p := c.GPUNICMapping
 	return p != nil && p.Enabled
 }
 
@@ -103,9 +97,6 @@ func (c *PluginConfig) Validate() error {
 	}
 	if c.SwitchSource.HostLLDP.Socket == "" {
 		c.SwitchSource.HostLLDP.Socket = DefaultLLDPSocket
-	}
-	if c.GPUSource.Namespace == "" || c.GPUSource.DaemonSet == "" {
-		return fmt.Errorf("gpuNicMapping: gpuSource.gpuOperatorNamespace and gpuSource.daemonSet are required")
 	}
 	return nil
 }
